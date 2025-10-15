@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume & Portfolio Builder</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+
+    .container {
+      width: 85%;
+      max-width: 900px;
+      background: #fff;
+      margin: 40px auto;
+      padding: 30px 45px;
+      border-radius: 10px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 25px;
+      color: #2c3e50;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 15px;
+      transition: border-color 0.3s ease;
+    }
+
+    input:focus, textarea:focus {
+      border-color: #0078ff;
+      outline: none;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #0078ff;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      margin-top: 25px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background: #005fcc;
+    }
+
+    /* Resume layout styling */
+    .resume {
+      display: none;
+      background: #fff;
+      padding: 40px 50px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      margin-top: 40px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: #000;
+    }
+
+    .resume h2 {
+      font-size: 22px;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .resume hr {
+      border: 0;
+      border-top: 1.2px solid #333;
+      margin: 6px 0 15px 0;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 26px;
+      color: #111;
+    }
+
+    .contact {
+      font-size: 13px;
+      color: #555;
+    }
+
+    .contact a {
+      color: #0078ff;
+      text-decoration: none;
+    }
+
+    .section {
+      margin-top: 12px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0078ff;
+      border-bottom: 1.5px solid #0078ff;
+      margin-bottom: 8px;
+      padding-bottom: 3px;
+      text-transform: uppercase;
+    }
+
+    ul {
+      margin: 5px 0 0 20px;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      .resume, .resume * {
+        visibility: visible;
+      }
+      .resume {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        margin: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>AI Resume & Portfolio Builder</h1>
+
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="Enter your full name">
+
+    <label>Email</label>
+    <input type="text" id="email" placeholder="Enter your email">
+
+    <label>Phone Number</label>
+    <input type="text" id="phone" placeholder="Enter your phone number">
+
+    <label>LinkedIn URL</label>
+    <input type="text" id="linkedin" placeholder="Enter your LinkedIn profile link">
+
+    <label>GitHub URL</label>
+    <input type="text" id="github" placeholder="Enter your GitHub profile link">
+
+    <label>Portfolio URL</label>
+    <input type="text" id="portfolio" placeholder="Enter your portfolio link">
+
+    <label>Summary</label>
+    <textarea id="summary" placeholder="Write a short professional summary"></textarea>
+
+    <label>Education</label>
+    <textarea id="education" placeholder="E.g., B.Tech in CSE | Vardhaman College of Engineering | CGPA: 8.09"></textarea>
+
+    <label>Skills Summary</label>
+    <textarea id="skills" placeholder="E.g., Python, TensorFlow, PyTorch, MySQL, NLP"></textarea>
+
+    <label>Experience</label>
+    <textarea id="experience" placeholder="List your experiences with roles, dates, and achievements"></textarea>
+
+    <label>Projects</label>
+    <textarea id="projects" placeholder="List your main projects with links and descriptions"></textarea>
+
+    <label>Achievements & Certifications</label>
+    <textarea id="achievements" placeholder="E.g., Certified in Generative AI - Microsoft, ISRO GeoData Processing"></textarea>
+
+    <button onclick="generateResume()">Generate & Print Resume</button>
+
+    <div id="resume" class="resume"></div>
+  </div>
+
+  <script>
+    function generateResume() {
+      const fields = ["name", "email", "phone", "linkedin", "github", "portfolio", "summary", "education", "skills", "experience", "projects", "achievements"];
+      const data = {};
+      for (const f of fields) {
+        data[f] = document.getElementById(f).value.trim();
+        if (!data[f]) return alert("⚠️ Please fill in all the fields before generating the resume!");
+      }
+
+      const resumeHTML = `
+        <div class="header">
+          <h1>${data.name}</h1>
+          <div class="contact">
+            ${data.email} | ${data.phone}<br>
+            <a href="${data.linkedin}" target="_blank">LinkedIn</a> | 
+            <a href="${data.github}" target="_blank">GitHub</a> | 
+            <a href="${data.portfolio}" target="_blank">Portfolio</a>
+          </div>
+        </div>
+        <hr>
+
+        <div class="section">
+          <div class="section-title">Summary</div>
+          <p>${data.summary.replace(/\n/g, "<br>")}</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Education</div>
+          <p>${data.education.replace(/\n/g, "<br>")}</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Skills Summary</div>
+          <p>${data.skills.replace(/\n/g, "<br>")}</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Experience</div>
+          <p>${data.experience.replace(/\n/g, "<br>")}</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Projects</div>
+          <p>${data.projects.replace(/\n/g, "<br>")}</p>
+        </div>
+
+        <div class="section">
+          <div class="section-title">Achievements & Certifications</div>
+          <p>${data.achievements.replace(/\n/g, "<br>")}</p>
+        </div>
+      `;
+
+      const resumeDiv = document.getElementById("resume");
+      resumeDiv.innerHTML = resumeHTML;
+      resumeDiv.style.display = "block";
+      window.print();
+    }
+  </script>
+
+</body>
+</html>
